@@ -1,0 +1,181 @@
+% Overleaf: kompilator pdfLaTeX, kodowanie UTF-8.
+% Uzupełniaj miejsca oznaczone wielokropkiem.
+% Wgraj wykresy do katalogu wyniki w projekcie Overleaf.
+% Bez wykresów dokument również się kompiluje.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Laboratorium 4}\par
+{\large Dziennik pracy z SI i sprawozdanie}
+\end{center}
+
+Utwórz własną kopię projektu. Uzupełniaj ją na bieżąco, krótko i konkretnie.
+
+\section*{Dane autora}
+\begin{itemize}
+\item Imię i nazwisko: \ldots
+\item Numer albumu: \ldots
+\item Grupa i data zajęć: \ldots
+\item Partner lub partnerka: \ldots
+\item Moja rola w parze: A / B
+\item Narzędzie SI i tryb pracy: \ldots
+\item Model, jeśli jego nazwa jest dostępna: \ldots
+\item Wersja Pythona: \ldots
+\end{itemize}
+
+\section*{Mój wkład}
+\textit{Wymień zaimplementowane funkcje, przygotowane testy i inne wykonane przez siebie czynności.}
+
+\ldots
+
+\section*{Reguły przetwarzania danych}
+\textit{Zapisz początkowe ustalenia przed generowaniem testów. Po ocenie jakości danych uzupełnij reguły czyszczenia. Ustalenia są wspólne dla pary.}
+
+\begin{itemize}
+\item Obsługa brakujących wartości HR: \ldots
+\item Wynik funkcji statystycznych dla pustej ramki lub kolumny zawierającej wyłącznie braki: \ldots
+\item Przyjęty zakres kontrolny HR i jego uzasadnienie: \ldots
+\item Obsługa powtórzonego czasu: \ldots
+\item Inne reguły, jeśli zastosowano: \ldots
+\end{itemize}
+
+\section*{Wyniki przed i po czyszczeniu}
+\textit{Wpisz wyniki rzeczywiście uzyskane z programu. Ta część jest wspólna dla pary.}
+
+\begin{tabularx}{\linewidth}{|X|p{3.4cm}|p{3.4cm}|}
+\hline
+\textbf{Wielkość} & \textbf{Przed czyszczeniem} & \textbf{Po czyszczeniu} \\ \hline
+Liczba wierszy & & \\ \hline
+Liczba niebrakujących wartości HR & & \\ \hline
+Średnie HR [bpm] & & \\ \hline
+Maksymalne HR [bpm] & & \\ \hline
+\end{tabularx}
+
+\subsection*{Odrzucone wiersze}
+\textit{Podaj przyczyny i liczby. Nie licz tego samego odrzuconego wiersza więcej niż raz.}
+
+\begin{tabularx}{\linewidth}{|X|p{3.4cm}|}
+\hline
+\textbf{Przyczyna odrzucenia} & \textbf{Liczba wierszy} \\ \hline
+ & \\ \hline
+ & \\ \hline
+ & \\ \hline
+Łącznie & \\ \hline
+\end{tabularx}
+
+Jeżeli zamiast usuwać wiersze zastępowaliście wartości lub łączyliście pomiary, opiszcie to krótko:
+
+\ldots
+
+\subsection*{Wykresy}
+% Po wgraniu plików do katalogu wyniki wykresy pojawią się automatycznie.
+\textbf{Przed czyszczeniem}
+
+\IfFileExists{wyniki/wykres_hr_przed.png}{%
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{wyniki/wykres_hr_przed.png}%
+}{\textit{Wgraj plik \texttt{wyniki/wykres\_hr\_przed.png}.}}
+
+\textbf{Po czyszczeniu}
+
+\IfFileExists{wyniki/wykres_hr_po.png}{%
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{wyniki/wykres_hr_po.png}%
+}{\textit{Wgraj plik \texttt{wyniki/wykres\_hr\_po.png}.}}
+
+\textbf{Co zmieniło się w wynikach i dlaczego?}
+
+\textit{Jedno--dwa zdania.}
+
+\ldots
+
+\section*{Moje testy}
+\textit{Opisz co najmniej trzy własne przypadki, w tym brzegowy. Nie uwzględniaj dostarczonych testów kontrolnych i nie przepisuj kodu testów.}
+
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|p{1.8cm}|}
+\hline
+\textbf{Nazwa testu lub przypadku} & \textbf{Dane wejściowe i sprawdzane wymaganie} & \textbf{Oczekiwany wynik} & \textbf{Wynik testu} \\ \hline
+ & & & \\ \hline
+ & & & \\ \hline
+ & & & \\ \hline
+\end{tabularx}
+
+\textbf{Wynik końcowego uruchomienia \texttt{python -m pytest -v}:}
+
+\textit{Wklej końcowe podsumowanie, np. liczbę testów zakończonych powodzeniem i niepowodzeniem.}
+
+\ldots
+
+\section*{Wykorzystanie SI}
+\textit{Opisz co najmniej dwa rzeczywiste przykłady. Uwzględnij propozycję odrzuconą lub istotnie poprawioną. Jeśli taka sytuacja nie wystąpiła, wskaż konkretną propozycję i dowód jej samodzielnej weryfikacji. Nie wymyślaj błędów modelu.}
+
+\subsection*{Wpis 1}
+\textbf{Cel i użyty prompt:}
+
+\textit{Wklej treść polecenia. Nie kopiuj całego dialogu.}
+
+\ldots
+
+\textbf{Co zaproponował model lub zmienił agent:}
+
+\textit{Krótko opisz odpowiedź i wskaż pliki lub funkcje, których dotyczyła.}
+
+\ldots
+
+\textbf{Moja decyzja i uzasadnienie:}
+
+\textit{Co przyjęto, poprawiono lub odrzucono i dlaczego?}
+
+\ldots
+
+\textbf{Jak sprawdziłem lub sprawdziłam propozycję:}
+
+\textit{Podaj konkretny test, obliczenie, porównanie danych lub przegląd kodu oraz rezultat sprawdzenia.}
+
+\ldots
+
+\subsection*{Wpis 2}
+\textbf{Cel i użyty prompt:}
+
+\ldots
+
+\textbf{Co zaproponował model lub zmienił agent:}
+
+\ldots
+
+\textbf{Moja decyzja i uzasadnienie:}
+
+\ldots
+
+\textbf{Jak sprawdziłem lub sprawdziłam propozycję:}
+
+\ldots
+
+\section*{Porównanie promptów}
+\textit{(Na wyraźne polecenie prowadzącego tę część można opuścić)}
+
+\textit{Porównaj krótki i szczegółowy prompt dla tego samego przypadku testowego. Możesz odwołać się do wpisów powyżej.}
+
+\begin{itemize}
+\item Porównywane zadanie: \ldots
+\item Krótki prompt: \ldots
+\item Szczegółowy prompt: \ldots
+\item Różnice w odpowiedziach i pominięte wymagania: \ldots
+\end{itemize}
+
+\section*{Wnioski indywidualne}
+\textit{Napisz dwa--trzy zdania: co wymagało decyzji człowieka i czego nauczyła Cię praca z agentem. Odwołaj się do własnego doświadczenia z tego ćwiczenia.}
+
+\ldots
+
+\end{document}
