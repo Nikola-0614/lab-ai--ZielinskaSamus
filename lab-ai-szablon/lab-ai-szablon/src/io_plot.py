@@ -8,6 +8,7 @@ zaklada dokladnie taki interfejs.
 
 import pandas as pd
 import matplotlib
+import os
 
 matplotlib.use("Agg")  # zapis do pliku bez okna graficznego
 import matplotlib.pyplot as plt  # noqa: E402
@@ -24,9 +25,7 @@ def wczytaj_dane(sciezka):
     Returns:
         pandas.DataFrame: wczytane dane.
     """
-    # TODO: zastap ponizsze faktycznym wczytaniem pliku CSV
-    print("   [!] wczytaj_dane() zwraca dane przykladowe - do zaimplementowania")
-    return pd.DataFrame({"czas (s)": [0, 1, 2], "HR (bpm)": [72, 74, 73]})
+    return pd.read_csv(sciezka)
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
@@ -41,6 +40,15 @@ def rysuj_wykres(df, plik_wyjsciowy):
     Returns:
         str: sciezka zapisanego pliku (ta sama, co plik_wyjsciowy).
     """
-    # TODO: zaimplementuj rysowanie i zapis wykresu
-    print("   [!] rysuj_wykres() nic jeszcze nie rysuje - do zaimplementowania")
+    katalog = os.path.dirname(os.path.abspath(plik_wyjsciowy))
+    os.makedirs(katalog, exist_ok=True)
+
+    fig, ax = plt.subplots()
+    ax.plot(df["czas (s)"], df["HR (bpm)"])
+    ax.set_xlabel("Czas (s)")
+    ax.set_ylabel("HR (bpm)")
+    ax.set_title("Przebieg tetna HR w czasie")
+    fig.tight_layout()
+    fig.savefig(plik_wyjsciowy)
+    plt.close(fig)
     return plik_wyjsciowy
